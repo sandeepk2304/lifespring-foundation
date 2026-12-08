@@ -15,6 +15,8 @@ const sans = DM_Sans({ variable: "--font-dmsans", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
+  // The demo charity is fictional, so keep it out of search results.
+  ...(site.demo ? { robots: { index: false, follow: false } } : {}),
   title: { default: `${site.name} | ${site.country}`, template: `%s | ${site.name}` },
   description: site.description,
   openGraph: { type: "website", siteName: site.name, locale: "en_SG", images: ["/hero.png"] },
